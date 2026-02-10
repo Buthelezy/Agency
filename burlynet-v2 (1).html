@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BURLYNET — Creative Agency</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #111111;
+            --text-primary: #ffffff;
+            --text-secondary: #888888;
+            --accent: #ff3c00;
+            --accent-hover: #ff5722;
+            --font-display: 'Bebas Neue', sans-serif;
+            --font-mono: 'Space Mono', monospace;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: var(--font-mono);
+            overflow-x: hidden;
+            cursor: default;
+        }
+
+        /* Custom Cursor */
+        .cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--accent);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.15s ease, background 0.15s ease;
+            transform: translate(-50%, -50%);
+        }
+
+        .cursor.hover {
+            transform: translate(-50%, -50%) scale(2);
+            background: rgba(255, 60, 0, 0.2);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 30px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            mix-blend-mode: difference;
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 28px;
+            letter-spacing: 4px;
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section with Video */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-video-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            overflow: hidden;
+        }
+
+        .hero-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.4;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, 
+                rgba(10, 10, 10, 0.3) 0%, 
+                rgba(10, 10, 10, 0.6) 50%,
+                rgba(10, 10, 10, 0.95) 100%);
+            z-index: -1;
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(80px, 18vw, 280px);
+            line-height: 0.85;
+            letter-spacing: -2px;
+            overflow: hidden;
+        }
+
+        .hero-title .line {
+            display: block;
+            transform: translateY(100%);
+            animation: slideUp 1s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+        }
+
+        .hero-title .line:nth-child(2) {
+            animation-delay: 0.15s;
+        }
+
+        .hero-title .accent {
+            color: var(--accent);
+        }
+
+        @keyframes slideUp {
+            to {
+                transform: translateY(0);
+            }
+        }
+
+        .hero-tagline {
+            margin-top: 60px;
+            font-size: 14px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            opacity: 0;
+            animation: fadeIn 1s ease 0.8s forwards;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 50px;
+            left: 50px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            opacity: 0;
+            animation: fadeIn 1s ease 1.2s forwards;
+        }
+
+        .scroll-line {
+            width: 60px;
+            height: 1px;
+            background: var(--text-secondary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .scroll-line::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--accent);
+            animation: scrollPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes scrollPulse {
+            0%, 100% { left: -100%; }
+            50% { left: 100%; }
+        }
+
+        /* Showreel Section */
+        .showreel {
+            padding: 0;
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .showreel-video {
+            width: 85%;
+            max-width: 1400px;
+            aspect-ratio: 16/9;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .showreel-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .showreel:hover .showreel-overlay {
+            opacity: 1;
+        }
+
+        .play-btn {
+            width: 100px;
+            height: 100px;
+            border: 2px solid var(--text-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            transition: all 0.3s ease;
+            pointer-events: auto;
+            cursor: pointer;
+            background: rgba(0,0,0,0.5);
+        }
+
+        .play-btn:hover {
+            border-color: var(--accent);
+            transform: scale(1.1);
+        }
+
+        .play-btn svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--text-primary);
+            margin-left: 4px;
+        }
+
+        .showreel-text {
+            font-family: var(--font-display);
+            font-size: 18px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 150px 50px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 80px;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(60px, 10vw, 120px);
+            letter-spacing: 2px;
+        }
+
+        .section-subtitle {
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            max-width: 400px;
+            line-height: 1.8;
+        }
+
+        /* Portfolio Grid */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 20px;
+        }
+
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+            background: var(--bg-secondary);
+            cursor: pointer;
+        }
+
+        .portfolio-item.size-large {
+            grid-column: span 8;
+            aspect-ratio: 16/9;
+        }
+
+        .portfolio-item.size-medium {
+            grid-column: span 4;
+            aspect-ratio: 1/1;
+        }
+
+        .portfolio-item.size-wide {
+            grid-column: span 6;
+            aspect-ratio: 4/3;
+        }
+
+        .portfolio-item.size-tall {
+            grid-column: span 4;
+            grid-row: span 2;
+            aspect-ratio: auto;
+            height: 100%;
+        }
+
+        .portfolio-item::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.3) 40%, transparent 70%);
+            z-index: 2;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .portfolio-item:hover::before {
+            opacity: 1;
+        }
+
+        .portfolio-media {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.33, 1, 0.68, 1);
+        }
+
+        .portfolio-item:hover .portfolio-media {
+            transform: scale(1.08);
+        }
+
+        .portfolio-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 40px;
+            z-index: 3;
+            transform: translateY(30px);
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.33, 1, 0.68, 1);
+        }
+
+        .portfolio-item:hover .portfolio-content {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .portfolio-category {
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .portfolio-category::before {
+            content: '';
+            width: 20px;
+            height: 1px;
+            background: var(--accent);
+        }
+
+        .portfolio-title {
+            font-family: var(--font-display);
+            font-size: clamp(28px, 3vw, 48px);
+            letter-spacing: 1px;
+            line-height: 1.1;
+        }
+
+        .portfolio-year {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 15px;
+            letter-spacing: 2px;
+        }
+
+        /* Video in Portfolio */
+        .portfolio-item video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Featured Work Section */
+        .featured-work {
+            padding: 0;
+            position: relative;
+        }
+
+        .featured-item {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            position: relative;
+        }
+
+        .featured-item:nth-child(even) {
+            direction: rtl;
+        }
+
+        .featured-item:nth-child(even) > * {
+            direction: ltr;
+        }
+
+        .featured-media {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .featured-media video,
+        .featured-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .featured-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 80px;
+            background: var(--bg-primary);
+        }
+
+        .featured-number {
+            font-family: var(--font-display);
+            font-size: 120px;
+            color: rgba(255, 60, 0, 0.15);
+            line-height: 1;
+            margin-bottom: -40px;
+        }
+
+        .featured-category {
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .featured-title {
+            font-family: var(--font-display);
+            font-size: clamp(48px, 6vw, 80px);
+            line-height: 1;
+            margin-bottom: 30px;
+        }
+
+        .featured-description {
+            font-size: 14px;
+            line-height: 2;
+            color: var(--text-secondary);
+            max-width: 400px;
+            margin-bottom: 40px;
+        }
+
+        .featured-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .featured-link:hover {
+            color: var(--accent);
+        }
+
+        .featured-link svg {
+            width: 40px;
+            height: 40px;
+            stroke: currentColor;
+            transition: transform 0.3s ease;
+        }
+
+        .featured-link:hover svg {
+            transform: translateX(10px);
+        }
+
+        /* About Section */
+        .about {
+            background: var(--bg-secondary);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 100px;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 18px;
+            line-height: 2;
+            color: var(--text-secondary);
+        }
+
+        .about-text strong {
+            color: var(--text-primary);
+            font-weight: 400;
+        }
+
+        .about-video {
+            position: relative;
+            aspect-ratio: 1/1;
+            overflow: hidden;
+        }
+
+        .about-video video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            margin-top: 80px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 40px;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            border-color: var(--accent);
+            background: rgba(255, 60, 0, 0.05);
+        }
+
+        .stat-number {
+            font-family: var(--font-display);
+            font-size: 72px;
+            color: var(--accent);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin-top: 15px;
+        }
+
+        /* Services Marquee */
+        .services-marquee {
+            padding: 80px 0;
+            overflow: hidden;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .marquee-track {
+            display: flex;
+            animation: marquee 30s linear infinite;
+        }
+
+        .marquee-item {
+            font-family: var(--font-display);
+            font-size: clamp(48px, 8vw, 100px);
+            white-space: nowrap;
+            padding: 0 40px;
+            color: transparent;
+            -webkit-text-stroke: 1px var(--text-secondary);
+            transition: all 0.3s ease;
+        }
+
+        .marquee-item:hover {
+            color: var(--accent);
+            -webkit-text-stroke: 1px var(--accent);
+        }
+
+        .marquee-divider {
+            font-family: var(--font-display);
+            font-size: clamp(48px, 8vw, 100px);
+            color: var(--accent);
+            padding: 0 20px;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Contact Section */
+        .contact {
+            text-align: center;
+            padding: 200px 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-bg-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.15;
+            z-index: -1;
+        }
+
+        .contact-title {
+            font-family: var(--font-display);
+            font-size: clamp(48px, 8vw, 100px);
+            margin-bottom: 40px;
+        }
+
+        .contact-email {
+            font-family: var(--font-display);
+            font-size: clamp(32px, 5vw, 72px);
+            color: var(--accent);
+            text-decoration: none;
+            position: relative;
+            display: inline-block;
+            transition: color 0.3s ease;
+        }
+
+        .contact-email::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--accent);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .contact-email:hover::after {
+            transform: scaleX(1);
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .footer-text {
+            font-size: 12px;
+            color: var(--text-secondary);
+            letter-spacing: 1px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .social-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(60px);
+            transition: all 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .portfolio-item.size-large,
+            .portfolio-item.size-medium,
+            .portfolio-item.size-wide,
+            .portfolio-item.size-tall {
+                grid-column: span 6;
+                aspect-ratio: 4/3;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+
+            .featured-item {
+                grid-template-columns: 1fr;
+                min-height: auto;
+            }
+
+            .featured-media {
+                height: 50vh;
+            }
+
+            .featured-content {
+                padding: 60px 50px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 20px 30px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            section {
+                padding: 100px 30px;
+            }
+
+            .hero {
+                padding: 0 30px;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .portfolio-item.size-large,
+            .portfolio-item.size-medium,
+            .portfolio-item.size-wide,
+            .portfolio-item.size-tall {
+                grid-column: span 1;
+                aspect-ratio: 4/3;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cursor {
+                display: none;
+            }
+
+            .showreel-video {
+                width: 95%;
+            }
+
+            .featured-content {
+                padding: 40px 30px;
+            }
+        }
+
+        /* Noise Overlay */
+        .noise {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9998;
+            opacity: 0.025;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+        }
+
+        /* Video Loading State */
+        video {
+            background: var(--bg-secondary);
+        }
+    </style>
+</head>
+<body>
+    <div class="cursor"></div>
+    <div class="noise"></div>
+
+    <nav>
+        <a href="#" class="logo">BURLYNET</a>
+        <ul class="nav-links">
+            <li><a href="#work">Work</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero with Video Background -->
+    <section class="hero">
+        <div class="hero-video-container">
+            <video class="hero-video" autoplay muted loop playsinline>
+                <source src="https://videos.pexels.com/video-files/3129671/3129671-uhd_2560_1440_30fps.mp4" type="video/mp4">
+            </video>
+        </div>
+        <div class="hero-overlay"></div>
+        <h1 class="hero-title">
+            <span class="line">WE CREATE</span>
+            <span class="line">BOLD <span class="accent">IDEAS</span></span>
+        </h1>
+        <p class="hero-tagline">Creative Agency — London / Lagos / Beyond</p>
+        <div class="scroll-indicator">
+            <span class="scroll-line"></span>
+            <span>Scroll to explore</span>
+        </div>
+    </section>
+
+    <!-- Showreel Section -->
+    <section class="showreel">
+        <video class="showreel-video" autoplay muted loop playsinline>
+            <source src="https://videos.pexels.com/video-files/5377684/5377684-uhd_2560_1440_25fps.mp4" type="video/mp4">
+        </video>
+        <div class="showreel-overlay">
+            <div class="play-btn" onclick="toggleShowreel(this)">
+                <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+            </div>
+            <span class="showreel-text">Watch Showreel</span>
+        </div>
+    </section>
+
+    <!-- Portfolio Grid -->
+    <section id="work">
+        <div class="section-header reveal">
+            <h2 class="section-title">SELECTED WORK</h2>
+            <p class="section-subtitle">We partner with ambitious brands to create campaigns that resonate, disrupt, and deliver results.</p>
+        </div>
+        <div class="portfolio-grid">
+            <!-- Large Video Item -->
+            <div class="portfolio-item size-large reveal">
+                <video class="portfolio-media" autoplay muted loop playsinline>
+                    <source src="https://videos.pexels.com/video-files/5752729/5752729-uhd_2560_1440_24fps.mp4" type="video/mp4">
+                </video>
+                <div class="portfolio-content">
+                    <span class="portfolio-category">Brand Campaign</span>
+                    <h3 class="portfolio-title">NEXUS GLOBAL REBRAND</h3>
+                    <span class="portfolio-year">2025</span>
+                </div>
+            </div>
+
+            <!-- Medium Image Item -->
+            <div class="portfolio-item size-medium reveal">
+                <img class="portfolio-media" src="https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Digital Experience">
+                <div class="portfolio-content">
+                    <span class="portfolio-category">Digital</span>
+                    <h3 class="portfolio-title">MERIDIAN</h3>
+                    <span class="portfolio-year">2025</span>
+                </div>
+            </div>
+
+            <!-- Wide Video Item -->
+            <div class="portfolio-item size-wide reveal">
+                <video class="portfolio-media" autoplay muted loop playsinline>
+                    <source src="https://videos.pexels.com/video-files/6981411/6981411-uhd_2560_1440_25fps.mp4" type="video/mp4">
+                </video>
+                <div class="portfolio-content">
+                    <span class="portfolio-category">Motion Design</span>
+                    <h3 class="portfolio-title">PULSE IDENTITY</h3>
+                    <span class="portfolio-year">2024</span>
+                </div>
+            </div>
+
+            <!-- Wide Image Item -->
+            <div class="portfolio-item size-wide reveal">
+                <img class="portfolio-media" src="https://images.pexels.com/photos/3184339/pexels-photo-3184339.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Brand Strategy">
+                <div class="portfolio-content">
+                    <span class="portfolio-category">Strategy</span>
+                    <h3 class="portfolio-title">ECHO STUDIOS</h3>
+                    <span class="portfolio-year">2024</span>
+                </div>
+            </div>
+
+            <!-- Medium Video Item -->
+            <div class="portfolio-item size-medium reveal">
+                <video class="portfolio-media" autoplay muted loop playsinline>
+                    <source src="https://videos.pexels.com/video-files/5473108/5473108-uhd_2560_1440_30fps.mp4" type="video/mp4">
+                </video>
+                <div class="portfolio-content">
+                    <span class="portfolio-category">Art Direction</span>
+                    <h3 class="portfolio-title">LUMINA</h3>
+                    <span class="portfolio-year">2024</span>
+                </div>
+            </div>
+
+            <!-- Large Image Item -->
+            <div class="portfolio-item size-large reveal">
+                <img class="portfolio-media" src="https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Integrated Campaign">
+                <div class="portfolio-content">
+                    <span class="portfolio-category">Integrated Campaign</span>
+                    <h3 class="portfolio-title">ZENITH GLOBAL LAUNCH</h3>
+                    <span class="portfolio-year">2024</span>
+                </div>
+            </div>
+
+            <!-- Medium Items -->
+            <div class="portfolio-item size-medium reveal">
+                <img class="portfolio-media" src="https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Social Campaign">
+                <div class="portfolio-content">
+                    <span class="portfolio-category">Social</span>
+                    <h3 class="portfolio-title">VIVID</h3>
+                    <span class="portfolio-year">2023</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Work Section -->
+    <section class="featured-work">
+        <div class="featured-item">
+            <div class="featured-media">
+                <video autoplay muted loop playsinline>
+                    <source src="https://videos.pexels.com/video-files/7988717/7988717-uhd_2560_1440_24fps.mp4" type="video/mp4">
+                </video>
+            </div>
+            <div class="featured-content">
+                <span class="featured-number">01</span>
+                <span class="featured-category">Case Study</span>
+                <h3 class="featured-title">APEX FINANCIAL REBRAND</h3>
+                <p class="featured-description">
+                    A complete brand transformation for one of Africa's leading fintech companies. We created a bold new identity that speaks to innovation while maintaining trust.
+                </p>
+                <a href="#" class="featured-link">
+                    View Project
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+
+        <div class="featured-item">
+            <div class="featured-media">
+                <video autoplay muted loop playsinline>
+                    <source src="https://videos.pexels.com/video-files/4065924/4065924-uhd_2560_1440_24fps.mp4" type="video/mp4">
+                </video>
+            </div>
+            <div class="featured-content">
+                <span class="featured-number">02</span>
+                <span class="featured-category">Case Study</span>
+                <h3 class="featured-title">MOMENTUM CAMPAIGN</h3>
+                <p class="featured-description">
+                    An integrated campaign that drove 340% increase in brand awareness. Bold visuals. Fearless messaging. Results that moved the needle.
+                </p>
+                <a href="#" class="featured-link">
+                    View Project
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Marquee -->
+    <div class="services-marquee">
+        <div class="marquee-track">
+            <span class="marquee-item">BRANDING</span>
+            <span class="marquee-divider">◆</span>
+            <span class="marquee-item">CAMPAIGNS</span>
+            <span class="marquee-divider">◆</span>
+            <span class="marquee-item">DIGITAL</span>
+            <span class="marquee-divider">◆</span>
+            <span class="marquee-item">MOTION</span>
+            <span class="marquee-divider">◆</span>
+            <span class="marquee-item">STRATEGY</span>
+            <span class="marquee-divider">◆</span>
+            <span class="marquee-item">CONTENT</span>
+            <span class="marquee-divider">◆</span>
+            <span class="marquee-item">BRANDING</span>
+            <span class="marquee-divider">◆</span>
+            <span class="marquee-item">CAMPAIGNS</span>
+            <span class="marquee-divider">◆</span>
+            <span class="marquee-item">DIGITAL</span>
+            <span class="marquee-divider">◆</span>
+            <span class="marquee-item">MOTION</span>
+            <span class="marquee-divider">◆</span>
+            <span class="marquee-item">STRATEGY</span>
+            <span class="marquee-divider">◆</span>
+            <span class="marquee-item">CONTENT</span>
+            <span class="marquee-divider">◆</span>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="section-header reveal">
+            <h2 class="section-title">WHO WE ARE</h2>
+        </div>
+        <div class="about-content">
+            <div>
+                <div class="about-text reveal">
+                    <p>
+                        <strong>Burlynet is a creative agency</strong> built on the belief that bold ideas change everything. We combine strategic thinking with fearless creativity to help brands find their voice and make their mark.
+                    </p>
+                    <br>
+                    <p>
+                        From London to Lagos, we work with <strong>visionary brands</strong> who refuse to blend in. Our approach is simple: understand deeply, create boldly, and deliver work that moves people.
+                    </p>
+                </div>
+                <div class="stats-grid reveal">
+                    <div class="stat-item">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label">Projects Delivered</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">12</div>
+                        <div class="stat-label">Industry Awards</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">30+</div>
+                        <div class="stat-label">Happy Clients</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">3</div>
+                        <div class="stat-label">Global Offices</div>
+                    </div>
+                </div>
+            </div>
+            <div class="about-video reveal">
+                <video autoplay muted loop playsinline>
+                    <source src="https://videos.pexels.com/video-files/3251806/3251806-uhd_2560_1440_25fps.mp4" type="video/mp4">
+                </video>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <video class="contact-bg-video" autoplay muted loop playsinline>
+            <source src="https://videos.pexels.com/video-files/4488643/4488643-uhd_2560_1440_24fps.mp4" type="video/mp4">
+        </video>
+        <h2 class="contact-title reveal">LET'S CREATE SOMETHING BOLD</h2>
+        <a href="mailto:hello@burlynet.com" class="contact-email reveal">HELLO@BURLYNET.COM</a>
+    </section>
+
+    <footer>
+        <span class="footer-text">© 2026 BURLYNET. All rights reserved.</span>
+        <div class="social-links">
+            <a href="#">Instagram</a>
+            <a href="#">LinkedIn</a>
+            <a href="#">Twitter</a>
+        </div>
+    </footer>
+
+    <script>
+        // Custom Cursor
+        const cursor = document.querySelector('.cursor');
+        let mouseX = 0, mouseY = 0;
+        let cursorX = 0, cursorY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        function animateCursor() {
+            const dx = mouseX - cursorX;
+            const dy = mouseY - cursorY;
+            
+            cursorX += dx * 0.15;
+            cursorY += dy * 0.15;
+            
+            cursor.style.left = cursorX + 'px';
+            cursor.style.top = cursorY + 'px';
+            
+            requestAnimationFrame(animateCursor);
+        }
+        animateCursor();
+
+        // Cursor hover effect
+        const hoverElements = document.querySelectorAll('a, .portfolio-item, .stat-item, .play-btn, video');
+        hoverElements.forEach(el => {
+            el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+            el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+        });
+
+        // Scroll Reveal
+        const reveals = document.querySelectorAll('.reveal');
+        
+        function revealOnScroll() {
+            reveals.forEach(el => {
+                const windowHeight = window.innerHeight;
+                const elementTop = el.getBoundingClientRect().top;
+                const revealPoint = 150;
+                
+                if (elementTop < windowHeight - revealPoint) {
+                    el.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll();
+
+        // Stagger animation for grid items
+        const gridItems = document.querySelectorAll('.portfolio-item.reveal');
+        gridItems.forEach((item, index) => {
+            item.style.transitionDelay = `${index * 0.1}s`;
+        });
+
+        // Smooth scroll for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Parallax effect for hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero-title');
+            if (hero && scrolled < window.innerHeight) {
+                hero.style.transform = `translateY(${scrolled * 0.3}px)`;
+            }
+        });
+
+        // Showreel play toggle
+        function toggleShowreel(btn) {
+            const video = document.querySelector('.showreel-video');
+            if (video.muted) {
+                video.muted = false;
+                video.currentTime = 0;
+                btn.innerHTML = '<svg viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
+            } else {
+                video.muted = true;
+                btn.innerHTML = '<svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>';
+            }
+        }
+
+        // Pause videos when not in viewport for performance
+        const videos = document.querySelectorAll('video');
+        const videoObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.play();
+                } else {
+                    entry.target.pause();
+                }
+            });
+        }, { threshold: 0.25 });
+
+        videos.forEach(video => videoObserver.observe(video));
+    </script>
+</body>
+</html>
